@@ -68,8 +68,8 @@ const TrainingShowcase = () => {
 
             <div className="relative overflow-hidden rounded-[30px]">
 
-              <img
-                src="/traning.jpg"
+              <img loading="lazy" decoding="async"
+                src="/traning.webp"
                 alt=""
                 className="w-full h-[300px] md:h-[600px] object-cover transition duration-700 hover:scale-105"
               />

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import LanguageToggle from "./LanguageToggle";
 import {
   FaGlobe,
   FaLaptopCode,
@@ -189,7 +190,7 @@ const PROJECTS = [
     title: "New Flower Decoration",
     type: "Business & Training Website",
     url: "https://newflowerdecoration.in/",
-    img:"/newflowerimg.png",
+    img:"/newflowerimg.webp",
     desc: "A complete website for an event decoration training institute — course pages, enrollment flow, gallery and responsive design.",
     tags: ["React", "Responsive", "Enrollment Forms"],
   },
@@ -197,7 +198,7 @@ const PROJECTS = [
     title: "Vidya ERP",
     type: "School / Institute Management",
     url: "https://vidya-erp.netlify.app/",
-    img:"/vidyaerpimg.png",
+    img:"/vidyaerpimg.webp",
     desc: "An ERP-style management system concept for schools and institutes to organise their administrative work.",
     tags: ["Web Application", "ERP", "Management"],
   },
@@ -221,11 +222,12 @@ const PROJECT_TYPES = [
 const EnquiryForm = () => {
   const [form, setForm] = useState({ name: "", phone: "", type: "", message: "" });
   const [errors, setErrors] = useState({});
-  const [note, setNote] = useState("");
+  const [status, setStatus] = useState("idle"); // idle | sending | done | error
 
   const set = (k) => (e) => {
     setForm((f) => ({ ...f, [k]: e.target.value }));
     setErrors((er) => ({ ...er, [k]: undefined }));
+    if (status !== "sending") setStatus("idle");
   };
 
   const validate = () => {
@@ -239,29 +241,34 @@ const EnquiryForm = () => {
     return Object.keys(er).length === 0;
   };
 
-  const buildText = () =>
-    [
-      "Hello KRV Builds, I would like to make an enquiry.",
-      "",
-      `Name: ${form.name.trim()}`,
-      `Phone: ${form.phone.trim()}`,
-      `Project Type: ${form.type}`,
-      `Requirements: ${form.message.trim() || "Not provided"}`,
-    ].join("\n");
-
-  const sendWhatsApp = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildText())}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-    setNote("WhatsApp has opened with your enquiry. Please review and press Send there.");
-  };
-
-  const sendEmail = () => {
-    if (!validate()) return;
-    const subject = `Enquiry: ${form.type} – ${form.name.trim()}`;
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildText())}`;
-    setNote("Your email app should open with the enquiry pre-filled. Please review and send it.");
+    if (status === "sending" || !validate()) return;
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: "95cb9edb-6519-4b7f-afae-824c62b5e539",
+          subject: `KRV Builds Enquiry: ${form.type} – ${form.name.trim()}`,
+          from_name: "KRV Builds Website",
+          name: form.name.trim(),
+          phone: form.phone.trim(),
+          project_type: form.type,
+          message: form.message.trim() || "Not provided",
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setStatus("done");
+        setForm({ name: "", phone: "", type: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   const field =
@@ -270,28 +277,28 @@ const EnquiryForm = () => {
   const bad = "border-rose-400/70";
 
   return (
-    <form onSubmit={sendWhatsApp} noValidate className="grid gap-5">
+    <form onSubmit={submit} noValidate className="grid gap-5">
       <div>
         <label htmlFor="krv-name" className="block text-xs font-medium tracking-wide text-stone-700 mb-1.5">
-          Full Name <span className="text-rose-400">*</span>
+          Full Name <span className="text-rose-500">*</span>
         </label>
         <input id="krv-name" type="text" autoComplete="name" value={form.name} onChange={set("name")}
           placeholder="Your full name" className={`${field} ${errors.name ? bad : ok}`} />
-        {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name}</p>}
+        {errors.name && <p className="mt-1 text-xs text-rose-500">{errors.name}</p>}
       </div>
 
       <div>
         <label htmlFor="krv-phone" className="block text-xs font-medium tracking-wide text-stone-700 mb-1.5">
-          Phone Number <span className="text-rose-400">*</span>
+          Phone Number <span className="text-rose-500">*</span>
         </label>
         <input id="krv-phone" type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={set("phone")}
           placeholder="10-digit mobile number" className={`${field} ${errors.phone ? bad : ok}`} />
-        {errors.phone && <p className="mt-1 text-xs text-rose-400">{errors.phone}</p>}
+        {errors.phone && <p className="mt-1 text-xs text-rose-500">{errors.phone}</p>}
       </div>
 
       <div>
         <label htmlFor="krv-type" className="block text-xs font-medium tracking-wide text-stone-700 mb-1.5">
-          Project Type <span className="text-rose-400">*</span>
+          Project Type <span className="text-rose-500">*</span>
         </label>
         <select id="krv-type" value={form.type} onChange={set("type")}
           className={`${field} ${errors.type ? bad : ok} appearance-none`}>
@@ -300,7 +307,7 @@ const EnquiryForm = () => {
             <option key={t} value={t} className="text-stone-900">{t}</option>
           ))}
         </select>
-        {errors.type && <p className="mt-1 text-xs text-rose-400">{errors.type}</p>}
+        {errors.type && <p className="mt-1 text-xs text-rose-500">{errors.type}</p>}
       </div>
 
       <div>
@@ -311,24 +318,18 @@ const EnquiryForm = () => {
           placeholder="Tell us briefly about your idea or requirements..." className={`${field} ${ok} resize-none`} />
       </div>
 
-      <button type="submit"
-        className="krv-btn group inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-semibold text-stone-900 shadow-lg shadow-[#b8893b]/30 transition-all duration-300 hover:-translate-y-0.5">
-        <FaWhatsapp className="text-lg" /> Submit Enquiry
-        <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
+      <button type="submit" disabled={status === "sending"}
+        className="krv-btn inline-flex items-center justify-center rounded-full px-8 py-4 text-sm font-semibold shadow-lg shadow-[#b8893b]/30 transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed">
+        {status === "sending" ? "Submitting..." : "Submit Enquiry"}
       </button>
 
-      <div className="flex items-center gap-3 text-xs text-stone-500">
-        <span className="h-px flex-1 bg-[#e7dcc3]" /> or <span className="h-px flex-1 bg-[#e7dcc3]" />
-      </div>
-
-      <button type="button" onClick={sendEmail}
-        className="inline-flex items-center justify-center gap-2 rounded-full border border-[#b8893b]/50 px-8 py-3.5 text-sm font-medium text-stone-900 transition hover:bg-[#b8893b]/10">
-        <FaEnvelope /> Send Enquiry by Email
-      </button>
-
-      <p className="text-xs text-stone-500 leading-relaxed" aria-live="polite">
-        {note ||
-          "Submitting opens WhatsApp (or your email app) with your details pre-filled so you can review and send. Nothing is stored or sent automatically."}
+      <p className="text-sm leading-relaxed" aria-live="polite">
+        {status === "done" && (
+          <span className="text-emerald-700">Thank you! Your enquiry has been submitted. We will get back to you soon.</span>
+        )}
+        {status === "error" && (
+          <span className="text-rose-600">Could not submit right now. Please try again in a moment.</span>
+        )}
       </p>
     </form>
   );
@@ -405,6 +406,7 @@ const Developer = () => {
           </nav>
 
           <div className="flex items-center gap-3">
+            <LanguageToggle tone="light" />
             <button type="button" onClick={scrollToForm}
               className="krv-btn hidden sm:inline-flex rounded-full px-5 py-2 text-sm font-semibold text-stone-900">
               Get a Free Demo
@@ -703,7 +705,7 @@ const Developer = () => {
               Let's discuss <span className="krv-gradient-text">your idea</span>
             </h2>
             <p className="mt-4 text-stone-600 leading-7">
-              Fill in your details and send them to us on WhatsApp or by email. Your first consultation and demo discussion are free.
+              Fill in your details and send them to us. Your first consultation and demo discussion are free.
             </p>
             <div className="mt-6 hidden lg:block krv-card rounded-2xl p-2">
               <Img src={IMG.team} alt="Team discussing a project" className="w-full h-56 object-cover rounded-xl" />

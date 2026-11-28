@@ -123,8 +123,8 @@ const handleCopy = async () => {
                 {/* Notch */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-2 rounded-b-3xl bg-white z-20" />
  
-                <img
-                  src="/phonescreen.webp"
+                <img loading="lazy" decoding="async"
+                  src="/phonescreen-sm.webp"
                   alt="Student App"
                   className="w-full h-[580px] object-cover"
                 />

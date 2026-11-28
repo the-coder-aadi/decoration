@@ -32,7 +32,7 @@ const COURSES = [
     desc: "Live, hands-on training in flower, tent, balloon, SFX, fireworks and lights decoration. Batch 21st starts 19 March 2027.",
     features: ["21 Days: 18 Days Practical + 1 Hr Theory Daily", "Sharing accommodation, food & tea (subject to rules)"],
     price: "₹25,000",
-    img: "/offlinebatch.jpg",
+    img: "/offlinebatch.webp",
     badge: "Batch 21st Open",
   },
   {

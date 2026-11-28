@@ -13,36 +13,200 @@
     <meta name="theme-color" content="#251e12" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>New Flower Decoration Training Institute | Gadarwara, Madhya Pradesh</title>
+    <!-- Speed: connect early to the hosts used on the first screen -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="dns-prefetch" href="https://res.cloudinary.com" />
 
+    <!-- Speed: hero image starts downloading immediately -->
+    <link
+      rel="preload"
+      as="image"
+      href="/herobanner-1280.webp"
+      imagesrcset="/herobanner-768.webp 768w, /herobanner-1280.webp 1280w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+
+    <!-- Fonts (non-blocking). Same id as the one used in Home.jsx so it is not loaded twice -->
+    <link
+      id="nfd-google-fonts"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+
+    <!-- SEO -->
+    <title>Flower &amp; Event Decoration Training Institute in Gadarwara, MP | New Flower</title>
     <meta
       name="description"
-      content="New Flower Decoration Training Institute offers professional decoration training and hands-on courses in event management, wedding, flower and balloon decoration in Gadarwara, Madhya Pradesh."
+      content="Practical 21-day event decoration course in Gadarwara, Madhya Pradesh – flower, tent, balloon, SFX, fireworks &amp; lights. Batch 21 starts 19 March 2027. ISO certified institute."
     />
-
     <meta
-      name="author"
-      content="New Flower Decoration Training Institute"
+      name="keywords"
+      content="flower decoration training, event management course, balloon decoration course, tent house decoration training, SFX fireworks training, decoration course in Madhya Pradesh, Gadarwara, wedding decoration course, online decoration course in Hindi"
     />
+    <meta name="author" content="New Flower Decoration Training Institute" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="geo.region" content="IN-MP" />
+    <meta name="geo.placename" content="Gadarwara" />
+    <link rel="canonical" href="https://newflowerdecoration.in/" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="New Flower Decoration Training Institute" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://newflowerdecoration.in/" />
     <meta
       property="og:title"
-      content="New Flower Decoration Training Institute"
+      content="Flower & Event Decoration Training Institute in Gadarwara, MP"
     />
     <meta
       property="og:description"
-      content="Professional decoration courses and practical training in wedding, flower, balloon and event decoration."
+      content="Hands-on training in flower, tent, balloon, SFX, fireworks and light decoration. Batch 21 starts 19 March 2027."
     />
-    <meta property="og:image" content="/logo.png" />
+    <meta property="og:image" content="https://newflowerdecoration.in/logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Flower & Event Decoration Training Institute in Gadarwara, MP"
+    />
+    <meta
+      name="twitter:description"
+      content="Hands-on training in flower, tent, balloon, SFX, fireworks and light decoration. Batch 21 starts 19 March 2027."
+    />
+    <meta name="twitter:image" content="https://newflowerdecoration.in/logo.png" />
 
     <!-- Google structured data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "New Flower Decoration Training Institute",
-        "logo": "/logo.png"
+        "@graph": [
+          {
+            "@type": ["EducationalOrganization", "LocalBusiness"],
+            "@id": "https://newflowerdecoration.in/#organization",
+            "name": "New Flower Decoration Training Institute",
+            "alternateName": "New Flower Event Management Training Institute",
+            "url": "https://newflowerdecoration.in/",
+            "logo": "https://newflowerdecoration.in/logo.png",
+            "image": "https://newflowerdecoration.in/logo.png",
+            "description": "Training institute for flower, tent house, balloon, SFX, fireworks and light decoration and event management in Gadarwara, Madhya Pradesh. Offline practical batches and online recorded courses.",
+            "telephone": "+91-6232491618",
+            "email": "Newflowerdecoration2000@gmail.com",
+            "foundingDate": "2020",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Niranjan Ward",
+              "addressLocality": "Gadarwara",
+              "addressRegion": "Madhya Pradesh",
+              "postalCode": "487551",
+              "addressCountry": "IN"
+            },
+            "areaServed": { "@type": "Country", "name": "India" },
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+              "opens": "09:00",
+              "closes": "21:00"
+            },
+            "sameAs": [
+              "https://www.instagram.com/new_flower_decoration_/",
+              "https://www.instagram.com/tent_flower_decor_training",
+              "https://www.youtube.com/@Newflowerdecoration"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://newflowerdecoration.in/#website",
+            "url": "https://newflowerdecoration.in/",
+            "name": "New Flower Decoration Training Institute",
+            "inLanguage": ["en-IN", "hi-IN"],
+            "publisher": { "@id": "https://newflowerdecoration.in/#organization" }
+          },
+          {
+            "@type": "Course",
+            "name": "Events Management Training – Offline Practical Course",
+            "description": "21-day offline practical training (18 days practical + 1 hour theory daily) in flower decoration, tent house work, balloon decoration, event SFX, fireworks, light decoration and AI Master Class. Batch 21 starts 19 March 2027.",
+            "provider": { "@id": "https://newflowerdecoration.in/#organization" },
+            "url": "https://newflowerdecoration.in/course/offline-tent-flower-training",
+            "offers": {
+              "@type": "Offer",
+              "price": "25000",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://newflowerdecoration.in/course/offline-tent-flower-training"
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "onsite",
+              "startDate": "2027-03-19",
+              "location": {
+                "@type": "Place",
+                "name": "New Flower Decoration Training Institute",
+                "address": "Niranjan Ward, Gadarwara, Madhya Pradesh 487551, India"
+              }
+            }
+          },
+          {
+            "@type": "Course",
+            "name": "All-in-One Event Course (Online, Hindi)",
+            "description": "Recorded online course with 80+ videos and 25+ hours of training in balloon decoration, flower decoration, event SFX and fireworks, taught in Hindi.",
+            "provider": { "@id": "https://newflowerdecoration.in/#organization" },
+            "url": "https://newflowerdecoration.in/course/all-in-one-event-course",
+            "inLanguage": "hi",
+            "offers": {
+              "@type": "Offer",
+              "price": "2999",
+              "priceCurrency": "INR",
+              "availability": "https://schema.org/InStock",
+              "url": "https://newflowerdecoration.in/course/all-in-one-event-course"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I join a batch?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Fill out the enrollment form or contact us directly — our team will confirm your batch, schedule and next steps."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the courses beginner friendly?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, both online and offline courses start from the basics and don't require prior experience."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is a certificate provided after training?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, a certificate is provided on successful completion of the offline training program."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I access the online course on my phone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes — online courses can be watched anytime through our official learning app on Android and iOS."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>

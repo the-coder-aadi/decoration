@@ -152,29 +152,30 @@ export default function Enroll() {
     setSubmitting(true);
  
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          access_key: "95cb9edb-6519-4b7f-afae-824c62b5e539",
-          subject: "🎓 Course Enquiry Request",
-          from_name: "New Flower Decoration Website",
-          ...form,
-        }),
-      });
+      // Enquiry WhatsApp par bheji jati hai (institute ka number)
+      const text = [
+        "🎓 Course Enquiry Request",
+        "",
+        `Name: ${form.fullName.trim()}`,
+        `Phone: ${form.phone.trim()}`,
+        `Email: ${form.email.trim()}`,
+        `City: ${form.city.trim()}`,
+        `Course: ${form.courseType}`,
+        `Message: ${form.message.trim() || "-"}`,
+      ].join("\n");
  
-      const result = await response.json();
+      const link = document.createElement("a");
+      link.href = `https://wa.me/916232491618?text=${encodeURIComponent(text)}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
  
-      if (result.success) {
-        setSubmitted(true);
-        setForm(INITIAL_FORM);
-        setTouched({});
-        setErrors({});
-      } else {
-        alert("Failed to submit form.");
-      }
+      setSubmitted(true);
+      setForm(INITIAL_FORM);
+      setTouched({});
+      setErrors({});
     } catch (err) {
       console.log(err);
       alert("Something went wrong.");

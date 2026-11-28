@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import LanguageToggle from "./LanguageToggle";
 import {
   FaCrown,
   FaUsers,
@@ -40,7 +41,6 @@ import StudentFeedback from "../components/studentfeedback";
 import AppSection from "../components/Apps";
 import { useScrollToSection } from "../components/scrolltosection";
 import Certificates from "../components/Certificates";
-import OnlineCourses from "./OnlineCourses";
 /* ============================================================
    NEW FLOWER Event Management Training Institute — Home Page
 
@@ -220,8 +220,8 @@ export const BrandLogo = ({
   className = "h-11 md:h-14",
 }) => {
   return (
-    <img
-      src="/logo.png"
+    <img loading="eager"
+      src="/logo.webp"
       alt="New Flower Event Management Training Institute"
       className={`nfd-logo ${className}`}
       decoding="async"
@@ -256,10 +256,11 @@ export const Loader = ({ loading }) => (
 const NAV_LINKS = [
   { label: "Home", id: "home" },
   { label: "Program", id: "training-program" },
-  { label: "Student Feedback", id: "student-training" },
+  { label: "Feedback", id: "student-training" },
   { label: "Online Courses", path: "/online-courses" },
   { label: "Reviews", id: "testimonials" },
   { label: "Contact", id: "contact" },
+  { label: "Go Digital", path: "/developer" },
 ];
 
 /* Placeholder training videos for the "Student Training" showcase.
@@ -269,22 +270,22 @@ const NAV_LINKS = [
 const TRAINING_VIDEOS = [
   {
     title: "Practical Session — Flower Decoration",
-    poster: "/traning.jpg",
+    poster: "/traning.webp",
     video: "https://youtube.com/shorts/CO8Wl7mhGbA?si=qcOHt0U6mrVb6Xor",
   },
   {
     title: "Hands-On Training — Balloon Setup",
-    poster: "/offlinebatch.jpg",
+    poster: "/offlinebatch.webp",
     video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
   },
   {
     title: "Classroom Practical — Stage Decoration",
-    poster: "/decor2.jpg",
+    poster: "/decor2.webp",
     video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
   },
   {
     title: "Instructor-Led Demonstration",
-    poster: "/decor4.jpg",
+    poster: "/decor4.webp",
     video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
   },
 ];
@@ -319,7 +320,7 @@ const COURSES = [
       "Registration fees are not refundable",
     ],
     price: "₹25,000",
-    img: "/offlinebatch.jpg",
+    img: "/offlinebatch.webp",
     badge: "Batch 21st Open",
   },
 
@@ -402,27 +403,27 @@ const NUMBERS = [
 ];
 const INSTAGRAM_POSTS = [
   {
-    img: "/decor1.jpg",
+    img: "/decor1.webp",
     link: "https://www.instagram.com/p/DMbqTw0srUu/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
   },
   {
-    img: "/decor3.jpg",
+    img: "/decor3.webp",
     link: "https://www.instagram.com/p/DYMVETcjKnv/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
   },
   {
-    img: "/decor2.jpg",
+    img: "/decor2.webp",
     link: "https://www.instagram.com/p/DOclbMTifyL/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
   },
   {
-    img: "/decor4.jpg",
+    img: "/decor4.webp",
     link: "https://www.instagram.com/p/DFUeWnDMDkM/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
   },
   {
-    img: "/decor5.jpg",
+    img: "/decor5.webp",
     link: "https://www.instagram.com/p/DWfirPPCCAP/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
   },
   {
-    img: "/decor6.jpg",
+    img: "/decor6.webp",
     link: "https://www.instagram.com/p/DRfX0t_jK6O/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
   },
 ];
@@ -496,7 +497,7 @@ export const Navbar = () => {
    {/* Mobile Scrolled Brand */}
 <div
   className={`
-    lg:hidden
+    xl:hidden
     absolute left-1/2 -translate-x-1/2
     transition-all duration-500
     ${
@@ -518,7 +519,7 @@ export const Navbar = () => {
 </div>
 
         {/* DESKTOP NAV */}
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
+        <nav className="hidden xl:flex items-center gap-7 xl:gap-9">
           {NAV_LINKS.map((l) => (
             <button
               key={l.label}
@@ -562,7 +563,8 @@ export const Navbar = () => {
         </nav>
 
         {/* DESKTOP ACTIONS */}
-        <div className="hidden lg:flex items-center gap-5">
+        <div className="hidden xl:flex items-center gap-5">
+          <LanguageToggle />
           <a
             href="tel:+916262646491"
             className="
@@ -609,7 +611,7 @@ export const Navbar = () => {
         {/* MOBILE MENU BUTTON */}
         <button
           className="
-            lg:hidden
+            xl:hidden
             relative z-20
             w-10 h-10
             flex items-center justify-center
@@ -631,8 +633,8 @@ export const Navbar = () => {
 
       {/* MOBILE MENU */}
       <div
-  className={`lg:hidden overflow-hidden transition-all duration-500 ${
-    open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+  className={`xl:hidden overflow-hidden transition-all duration-500 ${
+    open ? "max-h-[34rem] opacity-100" : "max-h-0 opacity-0"
   }`}
 >
   <div className="bg-brand-deep px-6 py-4 flex flex-col gap-4">
@@ -653,6 +655,8 @@ export const Navbar = () => {
         {l.label}
       </button>
     ))}
+
+    <LanguageToggle className="self-start" />
 
     <button
       type="button"
@@ -678,7 +682,12 @@ const Hero = () => {
     >
       {/* Background */}
       <img
-        src="/herobanner.jpg"
+        src="/herobanner-1280.webp"
+        srcSet="/herobanner-768.webp 768w, /herobanner-1280.webp 1280w"
+        sizes="100vw"
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
         alt="Flower decoration training"
         className="absolute inset-0 w-full h-full object-cover object-center"
       />
@@ -702,13 +711,7 @@ const Hero = () => {
 
             {/* Stats */}
             <div className="flex flex-wrap items-center gap-x-3  sm:gap-x-4 gap-y-1  sm:gap-y-2 mb-4.5 sm:mb-7 text-[10px] sm:text-xs tracking-[0.16em] uppercase">
-              <span className="text-brand-champagne/90 font-semibold">
-                19 Batches Completed
-              </span>
 
-              <span className="text-brand-gold/50">
-                •
-              </span>
 
               <span className="text-brand-champagne/90 font-semibold">
                 1,500+ Students Trained
@@ -792,7 +795,7 @@ const Hero = () => {
 
   {/* Owner image */}
 <img
-  src="https://res.cloudinary.com/dhjti8rys/image/upload/f_auto,q_auto/v1791172686/file_00000000a7b4820b94297ad81e08f4bc_gaqnis.png"
+  src="https://res.cloudinary.com/dhjti8rys/image/upload/f_auto,q_auto,w_800/v1791172686/file_00000000a7b4820b94297ad81e08f4bc_gaqnis.png"
   alt="Founder and Lead Trainer"
   loading="eager"
   decoding="async"
@@ -1069,7 +1072,7 @@ const CourseCard = ({ c, delay = 0 }) => (
     >
       {/* IMAGE */}
       <div className="relative overflow-hidden">
-        <img
+        <img loading="lazy" decoding="async"
           src={c.img}
           alt={c.title}
           className="h-60 w-full object-cover duration-700 transition-all group-hover:scale-110 group-hover:rotate-[1deg]"
@@ -1129,7 +1132,7 @@ const OfflineProgram = () => (
     <Reveal className="max-w-6xl mx-auto">
       <div className="grid lg:grid-cols-2 gap-0 rounded-[32px] overflow-hidden bg-white shadow-xl shadow-brand-primary/10 border border-white/60">
         <div className="relative min-h-[280px] lg:min-h-full">
-          <img src={OFFLINE_COURSE.img} alt={OFFLINE_COURSE.title} className="absolute inset-0 w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src={OFFLINE_COURSE.img} alt={OFFLINE_COURSE.title} className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/70 via-brand-ink/10 to-transparent lg:bg-gradient-to-r" />
           <span className="absolute sm:top-5 top-3 left-3  sm:left-5 bg-brand-gold text-brand-ink text-[11px]  sm:text-xs font-semibold uppercase tracking-widest sm:px-4 px-3 py-1  sm:py-2 rounded-full shadow-md">
             {OFFLINE_COURSE.badge}
@@ -1224,7 +1227,7 @@ const Testimonials = () => {
         <div className="bg-white rounded-3xl shadow-lg shadow-brand-primary/10 p-8 md:p-10 relative">
           <FaQuoteLeft className="text-brand-champagne text-4xl absolute top-6 left-6" />
           <div className="relative text-center min-h-[170px] flex flex-col items-center justify-center">
-            <img
+            <img loading="lazy" decoding="async"
               src={GOOGLE_REVIEWS[active].avatar}
               alt={GOOGLE_REVIEWS[active].name}
               className="w-14 h-14 rounded-full object-cover mb-4 border-2 border-brand-gold"
@@ -1316,7 +1319,7 @@ const InstagramGallery = () => (
         rel="noopener noreferrer"
         className="relative group aspect-square overflow-hidden rounded-xl cursor-pointer block"
       >
-        <img
+        <img loading="lazy" decoding="async"
           src={post.img}
           alt="Instagram post"
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
@@ -1571,7 +1574,7 @@ useEffect(() => {
         sessionStorage.setItem("batchPopupShown", "true");
       }, 500);
     }
-  }, 2000);
+  }, 900);
 
   return () => clearTimeout(loaderTimer);
 }, []);
@@ -1593,7 +1596,7 @@ useEffect(() => {
     const t = setTimeout(() => {
       setLoading(false);
       document.body.style.overflow = "";
-    }, 2000);
+    }, 900);
     return () => clearTimeout(t);
   }, []);
 

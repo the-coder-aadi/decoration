@@ -21,7 +21,6 @@ import {
 import { Navbar } from "./Home";
 import { Footer } from "./Home";
 import Reveal from "../components/Reveal";
-import Enroll from "./Enroll";
 /* ============================================================
    DATA
    ============================================================ */

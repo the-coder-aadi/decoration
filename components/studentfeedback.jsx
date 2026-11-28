@@ -17,7 +17,7 @@ const STUDENTS = [
   name: "Students Feedback",
   role: "From All Over India",
   review: "An open interaction with our students as they share their course experience, learning journey and feedback on the training.",
- poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_1,c_fit,w_720,h_1280,b_black/v1790826768/newvideo_vxv8lq.jpg",
+ poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_1,c_fit,w_540,h_960,b_black,q_auto/v1790826768/newvideo_vxv8lq.jpg",
 video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790826768/newvideo_vxv8lq.mp4",
   },
   {
@@ -25,7 +25,7 @@ video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790826768/newvideo_v
     name: "Sahil Shamnani",
     role: "Pachora, maharashtra",
   review: "Perfect for beginners, with training that starts from the basics.",
-poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_0,c_fit,w_720,h_1280,b_black/v1790568656/VID-20260927-WA0007_kxivzm.jpg",
+poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_0,c_fit,w_540,h_960,b_black,q_auto/v1790568656/VID-20260927-WA0007_kxivzm.jpg",
 video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790568656/VID-20260927-WA0007_kxivzm.mp4",
   },
   {
@@ -33,7 +33,7 @@ video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790568656/VID-202609
     name: "Aaryaman Panchal",
     role: "Rajsthan",
     review: "If you are worried about wasting your money, don't be. This course is worth the money.",
-  poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_1,c_fit,w_720,h_1280,b_black/v1790568539/VID-20260927-WA0005_jczhqo.jpg",
+  poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_1,c_fit,w_540,h_960,b_black,q_auto/v1790568539/VID-20260927-WA0005_jczhqo.jpg",
     video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790568539/VID-20260927-WA0005_jczhqo.mp4",
   },
 
@@ -43,7 +43,7 @@ video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790568656/VID-202609
     name: "Arnab Das",
     role: "West Bengal",
     review: "A beautiful place with excellent facilities, truly unique in India.",
-   poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_1,c_fit,w_720,h_1280,b_black/v1790649664/VID-20260927-WA0002_s36xan.jpg",
+   poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_1,c_fit,w_540,h_960,b_black,q_auto/v1790649664/VID-20260927-WA0002_s36xan.jpg",
     video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790649664/VID-20260927-WA0002_s36xan.mp4",
   },
    {
@@ -51,7 +51,7 @@ video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790568656/VID-202609
     name: "Subhash Kumar",
     role: "Jharkhand",
    review: "The training covered everything through both practical and theoretical learning.",
- poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_1,c_fit,w_720,h_1280,b_black/v1790649713/VID-20260927-WA0003_sdobry.jpg",
+ poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_1,c_fit,w_540,h_960,b_black,q_auto/v1790649713/VID-20260927-WA0003_sdobry.jpg",
     video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790649713/VID-20260927-WA0003_sdobry.mp4",
   },
    {
@@ -59,7 +59,7 @@ video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790568656/VID-202609
     name: "Abhishek Rathore",
     role: "Dewas, Madhya Pradesh",
    review: "Great beginner-friendly training with daily tasks that made learning fun and engaging.",
-  poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_1,c_fit,w_720,h_1280,b_black/v1790650519/VID-20260927-WA0004_e4nykz.jpg",
+  poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_1,c_fit,w_540,h_960,b_black,q_auto/v1790650519/VID-20260927-WA0004_e4nykz.jpg",
     video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790650519/VID-20260927-WA0004_e4nykz.mp4",
   },
    {
@@ -67,7 +67,7 @@ video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790568656/VID-202609
     name: "Lekkala Mangapathi",
     role: "Andra Pradesh",
    review: "Along with decoration skills, we learned business marketing and how to grow our business.",
-   poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_0,c_fit,w_720,h_1280,b_black/v1790651047/VID-20260927-WA0008_mmzbyo.jpg",
+   poster: "https://res.cloudinary.com/dhjti8rys/video/upload/so_0,c_fit,w_540,h_960,b_black,q_auto/v1790651047/VID-20260927-WA0008_mmzbyo.jpg",
     video: "https://res.cloudinary.com/dhjti8rys/video/upload/v1790651047/VID-20260927-WA0008_mmzbyo.mp4",
   },
 ];
@@ -190,6 +190,7 @@ const featuredRef = useRef(null);
   ref={videoRef}
   key={active.video}
   poster={active.poster}
+  preload="metadata"
   
  className="w-full max-w-[360px]  mx-auto aspect-[9/16] object-contain bg-brand-cream"
   onTimeUpdate={updateProgress}
@@ -383,7 +384,7 @@ onClick={() => {
 
                   <div className="relative h-[200px] overflow-hidden">
 
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={student.poster}
                       alt={student.name}
                       className={`w-full h-full object-cover object-[center_25%] transition duration-700 ${
